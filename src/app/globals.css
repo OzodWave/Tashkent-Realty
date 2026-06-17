@@ -1,0 +1,104 @@
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas text-ink font-body antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Glass morphism utilities ───────────────────────────────────────── */
+.glass {
+  @apply bg-canvas-card/60 backdrop-blur-xl border border-white/5;
+}
+
+.glass-dark {
+  @apply bg-map-raised/80 backdrop-blur-xl border border-white/5;
+}
+
+/* ── Mapbox overrides — scoped to map pages ─────────────────────────── */
+.map-page .mapboxgl-ctrl-group {
+  @apply !bg-map-raised/90 !border-map-border !shadow-panel !rounded-xl !backdrop-blur-md;
+}
+
+.map-page .mapboxgl-ctrl-group button {
+  @apply !bg-transparent;
+}
+
+.map-page .mapboxgl-ctrl-group button + button {
+  @apply !border-t-map-border;
+}
+
+.map-page .mapboxgl-ctrl-icon {
+  filter: invert(1);
+}
+
+.map-page .mapboxgl-popup-content {
+  @apply !bg-map-raised/95 !text-white !rounded-2xl !shadow-panel !p-4 !border !border-map-border !backdrop-blur-md;
+}
+
+.map-page .mapboxgl-popup-tip {
+  @apply !border-t-map-raised;
+}
+
+/* ── Scrollbar styling ──────────────────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
+
+.map-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.map-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-map-border rounded-full;
+}
+
+/* ── Utility classes ────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, #eab308 0%, #fde047 50%, #ca8a04 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+  }
+}
+
