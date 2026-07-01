@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Compass, Maximize2, DoorOpen, Phone } from "lucide-react";
 import type { Unit } from "@/types";
-import { formatPrice, getStatusLabel } from "@/lib/utils";
+import { formatPrice, getStatusLabel, capitalize } from "@/lib/utils";
 import { useAppStore } from "@/store/useAppStore";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -79,7 +79,7 @@ export function UnitDetailModal({
                 {
                   icon: Compass,
                   label: "Orientation",
-                  value: unit.orientation.charAt(0).toUpperCase() + unit.orientation.slice(1),
+                  value: capitalize(unit.orientation),
                 },
                 { icon: Phone, label: "Price", value: formatPrice(unit.price) },
               ].map(({ icon: Icon, label, value }) => (

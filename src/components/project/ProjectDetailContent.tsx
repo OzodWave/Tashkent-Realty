@@ -5,20 +5,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
-  Building2,
   Calendar,
-  ChevronRight,
   MapPin,
   Layers,
 } from "lucide-react";
 import type { Project } from "@/types";
 import { getCompanyById, getAvailableUnitsCount } from "@/data/mockData";
-import { formatPrice, formatDate, getStatusLabel } from "@/lib/utils";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { formatPrice, formatDate } from "@/lib/utils";
+import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MiniMap } from "@/components/map/MiniMap";
+import { CompanyLogoCard } from "@/components/company/CompanyLogoCard";
+import { BuildingListItem } from "@/components/building/BuildingListItem";
 
 import { getProjectImage } from "@/lib/projectImages";
 
@@ -61,9 +60,7 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
             Back to Map
           </Link>
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-            <Badge variant={project.status === "ready" ? "success" : "accent"}>
-              {getStatusLabel(project.status)}
-            </Badge>
+            <ProjectStatusBadge status={project.status} />
             <h1 className="font-display text-3xl md:text-4xl font-bold mt-3 text-ink">
               {project.name}
             </h1>
@@ -128,59 +125,21 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
                 Buildings
               </h2>
               <div className="space-y-3">
-                {project.buildings.map((building) => {
-                  const availCount = building.units.filter((u) => u.status === "available").length;
-                  const hasUnits = building.units.length > 0;
-                  return (
-                    <div
-                      key={building.id}
-                      className="flex items-center justify-between rounded-2xl border border-white/5 bg-canvas-card p-4 hover:border-accent-light/20 transition-colors shadow-soft"
-                    >
-                      <div>
-                        <p className="font-medium text-ink">{building.name}</p>
-                        <p className="text-sm text-ink-muted mt-0.5">
-                          {building.totalFloors} floors · {building.unitsPerFloor} units/floor
-                          {hasUnits && ` · ${availCount} available`}
-                        </p>
-                      </div>
-                      <Link href={`/project/${project.id}/building/${building.id}`}>
-                        <Button variant={hasUnits ? "primary" : "outline"} size="sm">
-                          {hasUnits ? "View Floor Plan" : "Coming Soon"}
-                          {hasUnits && <ChevronRight className="h-3.5 w-3.5" />}
-                        </Button>
-                      </Link>
-                    </div>
-                  );
-                })}
+                {project.buildings.map((building) => (
+                  <BuildingListItem
+                    key={building.id}
+                    building={building}
+                    projectId={project.id}
+                    variant="light"
+                  />
+                ))}
               </div>
             </div>
           </div>
 
           <div className="space-y-4">
             {company && (
-              <Link
-                href={`/company/${company.id}`}
-                className="block rounded-2xl border border-white/5 bg-canvas-card p-5 hover:border-accent-light/30 transition-colors shadow-soft group"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <div
-                    className="h-12 w-12 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: company.logoColor + "20" }}
-                  >
-                    <Building2 className="h-6 w-6" style={{ color: company.logoColor }} />
-                  </div>
-                  <div>
-                    <p className="font-display font-semibold text-ink group-hover:text-accent transition-colors">
-                      {company.name}
-                    </p>
-                    <p className="text-xs text-ink-faint">Est. {company.foundedYear}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 text-sm text-ink-muted">
-                  <span>★ {company.rating}</span>
-                  <span>{company.completedProjectsCount} projects</span>
-                </div>
-              </Link>
+              <CompanyLogoCard company={company} variant="light" />
             )}
 
             <div className="rounded-2xl border border-white/5 overflow-hidden shadow-soft">
