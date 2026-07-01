@@ -9,6 +9,15 @@ import { useAppStore } from "@/store/useAppStore";
 import { cn } from "@/lib/utils";
 import { Box, Map, AlertCircle } from "lucide-react";
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 const TASHKENT_CENTER: [number, number] = [69.2797, 41.3111];
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
 
@@ -324,7 +333,7 @@ export function MapboxProjectMap({
 
       const el = document.createElement("button");
       el.className = "project-pin";
-      el.setAttribute("aria-label", project.name);
+      el.setAttribute("aria-label", escapeHtml(project.name));
       el.innerHTML = `
         <div style="
           position:relative;
@@ -353,8 +362,8 @@ export function MapboxProjectMap({
         .setPopup(
           new mapboxgl.Popup({ offset: 20, closeButton: false }).setHTML(`
             <div style="min-width:160px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
-              <p style="font-weight:700;font-size:13px;margin:0 0 4px;color:#ffffff;">${project.name}</p>
-              <p style="font-size:11px;opacity:0.6;margin:0 0 6px;color:#cccccc;">${project.district}</p>
+              <p style="font-weight:700;font-size:13px;margin:0 0 4px;color:#ffffff;">${escapeHtml(project.name)}</p>
+              <p style="font-size:11px;opacity:0.6;margin:0 0 6px;color:#cccccc;">${escapeHtml(project.district)}</p>
               <p style="font-size:11px;color:#C9A96E;margin:0;font-weight:600;">${formatPriceShort(project.priceFrom)} – ${formatPriceShort(project.priceTo)}</p>
             </div>
           `)
