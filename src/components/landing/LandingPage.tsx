@@ -185,7 +185,7 @@ export function LandingPage() {
                       <span className="truncate">{project.address}</span>
                     </p>
                     <p className="text-xs text-ink-faint mt-1 pl-5">
-                      Developer: {company?.name}
+                      Developer: {company?.name ?? "Unknown"}
                     </p>
                     <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-4">
                       <p className="text-sm font-semibold text-accent-light">
@@ -196,7 +196,7 @@ export function LandingPage() {
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            alert(`Call developer (${company?.name}): ${company?.phone || 'N/A'}`);
+                            alert(`Call developer (${company?.name ?? "Unknown"}): ${company?.phone || 'N/A'}`);
                           }}
                           className="h-8 w-8 rounded-full bg-white/5 hover:bg-accent/20 hover:text-accent-light flex items-center justify-center text-ink-muted transition-colors border border-white/5"
                           title="Call Developer"
@@ -207,7 +207,7 @@ export function LandingPage() {
                           onClick={(e) => {
                             e.preventDefault();
                             e.stopPropagation();
-                            alert(`Message developer (${company?.name}) on Telegram: @${company?.telegram || 'N/A'}`);
+                            alert(`Message developer (${company?.name ?? "Unknown"}) on Telegram: @${company?.telegram || 'N/A'}`);
                           }}
                           className="h-8 w-8 rounded-full bg-white/5 hover:bg-accent/20 hover:text-accent-light flex items-center justify-center text-ink-muted transition-colors border border-white/5"
                           title="Message Developer"

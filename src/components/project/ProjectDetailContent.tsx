@@ -30,6 +30,12 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
   const company = getCompanyById(project.companyId);
   const available = getAvailableUnitsCount(project);
 
+  if (!company) {
+    console.error(
+      `[ProjectDetailContent] Company not found for companyId="${project.companyId}" in project="${project.id}"`
+    );
+  }
+
   const stats = useMemo(
     () => [
       { label: "Price Range", value: `${formatPrice(project.priceFrom)} – ${formatPrice(project.priceTo)}` },
@@ -69,7 +75,7 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
             </h1>
             <p className="text-ink-muted flex items-center gap-2 mt-2">
               <MapPin className="h-4 w-4" />
-              {project.district}, Tashkent · {company?.name}
+              {project.district}, Tashkent · {company?.name ?? "Unknown Developer"}
             </p>
           </motion.div>
         </div>

@@ -1,4 +1,7 @@
 export function formatPrice(price: number): string {
+  if (!Number.isFinite(price) || price < 0) {
+    return "Price unavailable";
+  }
   if (price >= 1_000_000_000) {
     return `${(price / 1_000_000_000).toFixed(2)} mlrd UZS`;
   }
@@ -6,6 +9,9 @@ export function formatPrice(price: number): string {
 }
 
 export function formatPriceShort(price: number): string {
+  if (!Number.isFinite(price) || price < 0) {
+    return "N/A";
+  }
   if (price >= 1_000_000_000) {
     return `${(price / 1_000_000_000).toFixed(1)}B`;
   }
@@ -13,12 +19,23 @@ export function formatPriceShort(price: number): string {
 }
 
 export function formatDate(dateStr: string): string {
-  const [year, month] = dateStr.split("-");
+  if (!dateStr || typeof dateStr !== "string") {
+    return "Date unknown";
+  }
+  const parts = dateStr.split("-");
+  if (parts.length < 2) {
+    return dateStr;
+  }
+  const [year, month] = parts;
+  const monthIndex = parseInt(month, 10) - 1;
   const months = [
     "Jan", "Feb", "Mar", "Apr", "May", "Jun",
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
   ];
-  return `${months[parseInt(month, 10) - 1]} ${year}`;
+  if (monthIndex < 0 || monthIndex > 11 || !year) {
+    return dateStr;
+  }
+  return `${months[monthIndex]} ${year}`;
 }
 
 export function cn(...classes: (string | boolean | undefined | null)[]): string {
