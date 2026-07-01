@@ -3,8 +3,7 @@
 import { useMemo, useState, useRef, useCallback } from "react";
 import { motion } from "framer-motion";
 import type { Building, Unit, UnitStatus } from "@/types";
-import { formatPriceShort } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import { formatPriceShort, cn } from "@/lib/utils";
 
 const STATUS_STYLES: Record<
   UnitStatus,

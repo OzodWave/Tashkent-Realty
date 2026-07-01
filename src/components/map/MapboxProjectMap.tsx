@@ -48,52 +48,36 @@ function buildProjectsGeoJSON(projects: Project[]): GeoJSON.FeatureCollection {
   };
 }
 
-function buildHighlightGeoJSON(project: Project | null): GeoJSON.FeatureCollection {
-  if (!project) return { type: "FeatureCollection", features: [] };
-
-  const features: GeoJSON.Feature[] = project.buildings
-    .filter((b) => b.footprint && b.footprint.length >= 4)
-    .map((b) => ({
-      type: "Feature",
-      properties: {
-        id: b.id,
-        projectId: project.id,
-        height: b.totalFloors * 3.2,
-        base: 0,
-        name: b.name,
-      },
-      geometry: {
-        type: "Polygon",
-        coordinates: [b.footprint!],
-      },
-    }));
-
-  return { type: "FeatureCollection", features };
+function buildBuildingFeature(b: Project["buildings"][number], projectId: string): GeoJSON.Feature {
+  return {
+    type: "Feature",
+    properties: {
+      id: b.id,
+      projectId,
+      height: b.totalFloors * 3.2,
+      base: 0,
+      name: b.name,
+    },
+    geometry: {
+      type: "Polygon",
+      coordinates: [b.footprint!],
+    },
+  };
 }
 
-function buildAllBuildingsGeoJSON(projects: Project[]): GeoJSON.FeatureCollection {
+function buildBuildingsGeoJSON(projects: Project[]): GeoJSON.FeatureCollection {
   const features: GeoJSON.Feature[] = [];
   projects.forEach((project) => {
     project.buildings
       .filter((b) => b.footprint && b.footprint.length >= 4)
-      .forEach((b) => {
-        features.push({
-          type: "Feature",
-          properties: {
-            id: b.id,
-            projectId: project.id,
-            height: b.totalFloors * 3.2,
-            base: 0,
-            name: b.name,
-          },
-          geometry: {
-            type: "Polygon",
-            coordinates: [b.footprint!],
-          },
-        });
-      });
+      .forEach((b) => features.push(buildBuildingFeature(b, project.id)));
   });
   return { type: "FeatureCollection", features };
+}
+
+function buildHighlightGeoJSON(project: Project | null): GeoJSON.FeatureCollection {
+  if (!project) return { type: "FeatureCollection", features: [] };
+  return buildBuildingsGeoJSON([project]);
 }
 
 
@@ -183,7 +167,7 @@ export function MapboxProjectMap({
 
       map.addSource(ALL_BUILDINGS_SOURCE, {
         type: "geojson",
-        data: buildAllBuildingsGeoJSON(projects),
+        data: buildBuildingsGeoJSON(projects),
       });
 
       if (!map.getLayer(BUILDINGS_3D_LAYER)) {

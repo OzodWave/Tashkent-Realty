@@ -2,13 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, Calendar, MapPin, X } from "lucide-react";
+import { Calendar, MapPin, X } from "lucide-react";
 import type { Project } from "@/types";
 import { getCompanyById, getAvailableUnitsCount } from "@/data/mockData";
-import { formatPrice, formatDate, getStatusLabel, cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/Badge";
+import { formatDate, cn, sqmToSqft } from "@/lib/utils";
+import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
 import { Button } from "@/components/ui/Button";
 import { SlidePanel } from "@/components/ui/SlidePanel";
+import { CompanyLogoCard } from "@/components/company/CompanyLogoCard";
+import { BuildingListItem } from "@/components/building/BuildingListItem";
 import { getProjectImage, getProjectGallery } from "@/lib/projectImages";
 
 interface ProjectPreviewPanelProps {
@@ -68,9 +70,10 @@ export function ProjectPreviewPanel({ project, onClose }: ProjectPreviewPanelPro
               <X className="h-4 w-4" />
             </button>
             <div className="absolute bottom-4 left-5 right-5 z-10">
-              <Badge dark variant={project.status === "ready" ? "success" : "accent"} className="border-accent/25 bg-accent/20 text-accent-light">
-                {getStatusLabel(project.status)}
-              </Badge>
+              <ProjectStatusBadge
+                status={project.status}
+                className="border-accent/25 bg-accent/20 text-accent-light"
+              />
               <h2 className="font-display text-2xl font-bold mt-1.5 text-white">
                 {project.name}
               </h2>
@@ -198,33 +201,13 @@ export function ProjectPreviewPanel({ project, onClose }: ProjectPreviewPanelPro
               <div className="flex items-center justify-between text-xs">
                 <span className="text-white/60">Area Range (sqft)</span>
                 <span className="text-white/95 font-semibold">
-                  {Math.round(project.areaMin * 10.764)} – {Math.round(project.areaMax * 10.764)} sqft
+                  {sqmToSqft(project.areaMin)} – {sqmToSqft(project.areaMax)} sqft
                 </span>
               </div>
             </div>
 
-            {/* Company card */}
             {company && (
-              <Link
-                href={`/company/${company.id}`}
-                className="flex items-center gap-3 rounded-xl border border-map-border p-3 bg-map-overlay/25 hover:border-accent/40 transition-colors group"
-              >
-                <div
-                  className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: company.logoColor + "20" }}
-                >
-                  <Building2 className="h-5 w-5" style={{ color: company.logoColor }} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-white/90 group-hover:text-accent-light transition-colors">
-                    {company.name}
-                  </p>
-                  <p className="text-xs text-white/40">
-                    ★ {company.rating} · {company.completedProjectsCount} completed projects
-                  </p>
-                </div>
-                <ArrowRight className="h-4 w-4 text-white/30 group-hover:text-accent-light transition-colors" />
-              </Link>
+              <CompanyLogoCard company={company} variant="dark" />
             )}
 
             {/* Buildings preview */}
@@ -234,28 +217,12 @@ export function ProjectPreviewPanel({ project, onClose }: ProjectPreviewPanelPro
               </p>
               <div className="space-y-2">
                 {project.buildings.map((b) => (
-                  <div
+                  <BuildingListItem
                     key={b.id}
-                    className="flex items-center justify-between rounded-xl border border-map-border p-3 bg-map-overlay/20"
-                  >
-                    <div>
-                      <p className="text-sm font-semibold text-white">{b.name}</p>
-                      <p className="text-xs text-white/40 mt-0.5">
-                        {b.totalFloors} floors · {b.unitsPerFloor} units/floor
-                      </p>
-                    </div>
-                    {b.units.length > 0 ? (
-                      <Link href={`/project/${project.id}/building/${b.id}`}>
-                        <Button variant="outline" size="sm" className="h-8 py-0 px-3 border-accent/30 text-accent-light hover:bg-accent/10 hover:text-accent-light">
-                          Select Unit
-                        </Button>
-                      </Link>
-                    ) : (
-                      <Badge dark variant="muted">
-                        Soon
-                      </Badge>
-                    )}
-                  </div>
+                    building={b}
+                    projectId={project.id}
+                    variant="dark"
+                  />
                 ))}
               </div>
             </div>

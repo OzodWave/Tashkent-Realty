@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  Building2,
   ChevronRight,
   MapPin,
   MousePointerClick,
@@ -18,13 +17,15 @@ import {
   getFeaturedProjects,
   getLandingStats,
 } from "@/data/mockData";
-import { CATEGORIES, LANDING_DISTRICTS } from "@/lib/categories";
+import { CATEGORIES } from "@/lib/categories";
+import { ALL_DISTRICTS } from "@/types";
 import { buildMapUrl } from "@/lib/filters";
-import { formatPrice, getStatusLabel } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
+import { ProjectStatusBadge } from "@/components/ui/ProjectStatusBadge";
 
 import { getProjectImage } from "@/lib/projectImages";
 
@@ -164,12 +165,10 @@ export function LandingPage() {
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-canvas-card via-transparent to-transparent" />
-                    <Badge
-                      variant={project.status === "ready" ? "success" : "accent"}
+                    <ProjectStatusBadge
+                      status={project.status}
                       className="absolute top-4 left-4 z-10 border-accent/20 bg-accent/20 text-accent-light"
-                    >
-                      {getStatusLabel(project.status)}
-                    </Badge>
+                    />
                   </div>
                   <div className="p-5">
                     <div className="flex items-center justify-between mb-2">
@@ -232,7 +231,7 @@ export function LandingPage() {
         </h2>
         <p className="text-ink-muted mb-6">Jump straight to projects in your preferred area.</p>
         <div className="flex flex-wrap gap-2">
-          {LANDING_DISTRICTS.map((district) => (
+          {ALL_DISTRICTS.map((district) => (
             <Link
               key={district}
               href={buildMapUrl({ district })}

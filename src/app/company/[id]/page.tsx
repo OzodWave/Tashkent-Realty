@@ -12,11 +12,11 @@ import {
   Facebook,
 } from "lucide-react";
 import { getCompanyById, getProjectsByCompanyId } from "@/data/mockData";
-import { formatPrice, getStatusLabel } from "@/lib/utils";
-import { Badge } from "@/components/ui/Badge";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { getProjectImage } from "@/lib/projectImages";
+import { ProjectCard } from "@/components/project/ProjectCard";
+import { ContactLink } from "@/components/company/ContactLink";
+import { SocialLink } from "@/components/company/SocialLink";
 
 interface PageProps {
   params: { id: string };
@@ -107,39 +107,7 @@ export default function CompanyPage({ params }: PageProps) {
 
             <div className="grid sm:grid-cols-2 gap-6">
               {companyProjects.map((project) => (
-                <Link
-                  key={project.id}
-                  href={`/project/${project.id}`}
-                  className="group rounded-2xl border border-white/5 bg-canvas-card overflow-hidden hover:border-accent-light/30 transition-all shadow-soft hover:shadow-card"
-                >
-                  <div className="h-40 relative overflow-hidden bg-canvas-muted">
-                    <img
-                      src={getProjectImage(project.id)}
-                      alt={project.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                    <Badge
-                      variant={project.status === "ready" ? "success" : "accent"}
-                      className="absolute top-3 left-3 z-10"
-                    >
-                      {getStatusLabel(project.status)}
-                    </Badge>
-                  </div>
-                  <div className="p-4">
-                    <h3 className="font-display font-semibold text-ink group-hover:text-accent transition-colors">
-                      {project.name}
-                    </h3>
-                    <p className="text-xs text-ink-muted flex items-center gap-1 mt-1">
-                      <MapPin className="h-3 w-3" />
-                      {project.district}
-                    </p>
-                    <p className="text-sm font-semibold text-accent mt-3">
-                      From {formatPrice(project.priceFrom)}
-                    </p>
-                  </div>
-                </Link>
+                <ProjectCard key={project.id} project={project} />
               ))}
             </div>
           </div>
@@ -151,93 +119,32 @@ export default function CompanyPage({ params }: PageProps) {
               
               <div className="space-y-4">
                 {company.phone && (
-                  <a
-                    href={`tel:${company.phone.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-3 text-sm text-ink-muted hover:text-accent transition-colors group"
-                  >
-                    <div className="h-9 w-9 rounded-lg bg-accent/5 flex items-center justify-center shrink-0 group-hover:bg-accent/10 transition-colors">
-                      <Phone className="h-4 w-4 text-accent" />
-                    </div>
-                    <span>{company.phone}</span>
-                  </a>
+                  <ContactLink icon={Phone} href={`tel:${company.phone.replace(/\s+/g, "")}`} label={company.phone} />
                 )}
-
                 {company.email && (
-                  <a
-                    href={`mailto:${company.email}`}
-                    className="flex items-center gap-3 text-sm text-ink-muted hover:text-accent transition-colors group"
-                  >
-                    <div className="h-9 w-9 rounded-lg bg-accent/5 flex items-center justify-center shrink-0 group-hover:bg-accent/10 transition-colors">
-                      <Mail className="h-4 w-4 text-accent" />
-                    </div>
-                    <span className="truncate">{company.email}</span>
-                  </a>
+                  <ContactLink icon={Mail} href={`mailto:${company.email}`} label={company.email} />
                 )}
-
                 {company.website && (
-                  <a
-                    href={company.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-ink-muted hover:text-accent transition-colors group"
-                  >
-                    <div className="h-9 w-9 rounded-lg bg-accent/5 flex items-center justify-center shrink-0 group-hover:bg-accent/10 transition-colors">
-                      <Globe className="h-4 w-4 text-accent" />
-                    </div>
-                    <span className="truncate">{company.website.replace("https://", "")}</span>
-                  </a>
+                  <ContactLink icon={Globe} href={company.website} label={company.website.replace("https://", "")} external />
                 )}
-
                 {company.address && (
-                  <div className="flex items-start gap-3 text-sm text-ink-muted">
-                    <div className="h-9 w-9 rounded-lg bg-accent/5 flex items-center justify-center shrink-0">
-                      <MapPin className="h-4 w-4 text-accent" />
-                    </div>
-                    <span className="mt-1.5">{company.address}</span>
-                  </div>
+                  <ContactLink icon={MapPin} label={company.address} />
                 )}
               </div>
 
-              {/* Social Channels */}
               <div className="pt-4 border-t border-white/5">
                 <p className="text-xs uppercase tracking-widest text-ink-faint mb-3 font-semibold">
                   Follow Developer
                 </p>
                 <div className="flex gap-2">
                   {company.telegram && (
-                    <a
-                      href={`https://t.me/${company.telegram}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="h-9 w-9 rounded-lg bg-canvas-muted flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted"
-                      title="Telegram"
-                    >
-                      <Send className="h-4 w-4" />
-                    </a>
+                    <SocialLink icon={Send} href={`https://t.me/${company.telegram}`} title="Telegram" />
                   )}
-
                   {company.instagram && (
-                    <a
-                      href={`https://instagram.com/${company.instagram}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="h-9 w-9 rounded-lg bg-canvas-muted flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted"
-                      title="Instagram"
-                    >
-                      <Instagram className="h-4 w-4" />
-                    </a>
+                    <SocialLink icon={Instagram} href={`https://instagram.com/${company.instagram}`} title="Instagram" />
                   )}
-
                   {company.facebook && (
-                    <a
-                      href={`https://facebook.com/${company.facebook}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="h-9 w-9 rounded-lg bg-canvas-muted flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted"
-                      title="Facebook"
-                    >
-                      <Facebook className="h-4 w-4" />
-                    </a>
+                    <SocialLink icon={Facebook} href={`https://facebook.com/${company.facebook}`} title="Facebook" />
                   )}
                 </div>
               </div>

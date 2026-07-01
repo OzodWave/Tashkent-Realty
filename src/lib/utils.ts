@@ -25,6 +25,14 @@ export function cn(...classes: (string | boolean | undefined | null)[]): string 
   return classes.filter(Boolean).join(" ");
 }
 
+export function capitalize(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+export function sqmToSqft(sqm: number): number {
+  return Math.round(sqm * 10.764);
+}
+
 export function getStatusLabel(status: string): string {
   switch (status) {
     case "under_construction":

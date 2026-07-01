@@ -61,13 +61,4 @@ export const CATEGORIES: CategoryDefinition[] = [
   },
 ];
 
-export const LANDING_DISTRICTS = [
-  "Yunusabad",
-  "Mirzo-Ulugbek",
-  "Chilanzar",
-  "Yashnabad",
-  "Shaykhantakhur",
-  "Olmazor",
-  "Mirobod",
-  "Sergeli",
-] as const;
+
