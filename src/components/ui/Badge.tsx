@@ -8,11 +8,11 @@ interface BadgeProps {
 }
 
 const lightVariants = {
-  default: "bg-black/5 text-ink-muted border-black/8",
-  success: "bg-unit-available/10 text-green-700 border-unit-available/25",
-  warning: "bg-unit-reserved/10 text-amber-700 border-unit-reserved/25",
-  muted: "bg-stone-100 text-stone-500 border-stone-200",
-  accent: "bg-accent/10 text-accent border-accent/20",
+  default: "bg-gray-100 text-ink-muted border-gray-200",
+  success: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  warning: "bg-amber-50 text-amber-700 border-amber-200",
+  muted: "bg-gray-100 text-gray-500 border-gray-200",
+  accent: "bg-accent/8 text-accent border-accent/20",
 };
 
 const darkVariants = {
@@ -23,7 +23,7 @@ const darkVariants = {
   accent: "bg-accent-light/15 text-accent-light border-accent-light/25",
 };
 
-export function Badge({ children, variant = "default", className, dark = true }: BadgeProps) {
+export function Badge({ children, variant = "default", className, dark = false }: BadgeProps) {
   const variants = dark ? darkVariants : lightVariants;
   return (
     <span

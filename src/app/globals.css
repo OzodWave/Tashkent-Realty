@@ -28,15 +28,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Glass morphism utilities ───────────────────────────────────────── */
-.glass {
-  @apply bg-canvas-card/60 backdrop-blur-xl border border-white/5;
-}
-
-.glass-dark {
-  @apply bg-map-raised/80 backdrop-blur-xl border border-white/5;
-}
-
 /* ── Mapbox overrides — scoped to map pages ─────────────────────────── */
 .map-page .mapboxgl-ctrl-group {
   @apply !bg-map-raised/90 !border-map-border !shadow-panel !rounded-xl !backdrop-blur-md;
@@ -72,11 +63,11 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-white/10 rounded-full;
+  @apply bg-black/10 rounded-full;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  @apply bg-white/20;
+  @apply bg-black/20;
 }
 
 .map-scrollbar::-webkit-scrollbar {
@@ -93,12 +84,11 @@ body {
     text-wrap: balance;
   }
 
-  .gradient-gold {
-    background: linear-gradient(135deg, #eab308 0%, #fde047 50%, #ca8a04 100%);
+  .gradient-brand {
+    background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
   }
 
   .gradient-accent {
-    background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+    background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
   }
 }
-
