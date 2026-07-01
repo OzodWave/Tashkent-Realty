@@ -23,19 +23,19 @@ export function BuildingSelectorPage({
   const [selectedUnit, setSelectedUnit] = useState<Unit | null>(null);
 
   return (
-    <div className="min-h-screen bg-canvas flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
       <SiteHeader />
 
-      <header className="shrink-0 border-b border-white/5 bg-canvas-card">
+      <header className="shrink-0 border-b border-gray-100 bg-white">
         <div className="max-w-6xl mx-auto px-5 py-4 flex items-center gap-4">
           <Link
             href={`/project/${project.id}`}
             className="flex items-center gap-2 text-sm text-ink-muted hover:text-accent transition-colors shrink-0"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Back to Project</span>
+            <span className="hidden sm:inline">Loyihaga qaytish</span>
           </Link>
-          <div className="h-4 w-px bg-white/10 shrink-0" />
+          <div className="h-4 w-px bg-gray-200 shrink-0" />
           <motion.div
             initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
@@ -64,7 +64,7 @@ export function BuildingSelectorPage({
           animate={{ opacity: 1, y: 0 }}
           className="h-full max-w-6xl mx-auto px-5 py-6"
         >
-          <div className="h-full rounded-2xl border border-white/5 bg-canvas-card p-5 md:p-6 shadow-soft min-h-[60vh]">
+          <div className="h-full rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-soft min-h-[60vh]">
             <UnitSelectorGrid building={building} onSelectUnit={setSelectedUnit} />
           </div>
         </motion.div>

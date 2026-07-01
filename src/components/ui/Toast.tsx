@@ -15,7 +15,7 @@ export function Toast() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.96 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-6 left-1/2 z-[9999] -translate-x-1/2 flex items-center gap-3 rounded-2xl border border-accent/20 bg-canvas-card px-5 py-3.5 shadow-card"
+          className="fixed bottom-6 left-1/2 z-[9999] -translate-x-1/2 flex items-center gap-3 rounded-2xl border border-accent/20 bg-white px-5 py-3.5 shadow-elevated"
         >
           <CheckCircle2 className="h-5 w-5 text-accent shrink-0" />
           <p className="text-sm font-medium text-ink">{toastMessage}</p>

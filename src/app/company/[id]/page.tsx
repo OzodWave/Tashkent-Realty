@@ -38,12 +38,12 @@ export default function CompanyPage({ params }: PageProps) {
   const company = getCompanyById(params.id);
   if (!company) {
     return (
-      <div className="min-h-screen bg-canvas">
+      <div className="min-h-screen bg-white">
         <SiteHeader />
         <div className="flex flex-col items-center justify-center py-32">
-          <p className="text-ink-muted">Company not found.</p>
-          <Link href="/" className="mt-4 text-accent hover:underline">
-            Back home
+          <p className="text-ink-muted">Kompaniya topilmadi.</p>
+          <Link href="/" className="mt-4 text-accent hover:underline font-medium">
+            Bosh sahifaga qaytish
           </Link>
         </div>
       </div>
@@ -53,13 +53,13 @@ export default function CompanyPage({ params }: PageProps) {
   const companyProjects = getProjectsByCompanyId(company.id);
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-white">
       <SiteHeader />
 
       <div
-        className="relative border-b border-white/5 overflow-hidden"
+        className="relative border-b border-gray-100 overflow-hidden"
         style={{
-          background: `linear-gradient(160deg, ${company.logoColor}12 0%, #0b0c10 60%)`,
+          background: `linear-gradient(160deg, ${company.logoColor}08 0%, #ffffff 60%)`,
         }}
       >
         <div className="max-w-5xl mx-auto px-5 md:px-8 py-10">
@@ -68,15 +68,15 @@ export default function CompanyPage({ params }: PageProps) {
             className="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-accent transition-colors mb-8"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back home
+            Bosh sahifa
           </Link>
 
           <div className="flex items-start gap-5">
             <div
               className="h-16 w-16 rounded-2xl flex items-center justify-center shrink-0 border"
               style={{
-                backgroundColor: company.logoColor + "18",
-                borderColor: company.logoColor + "35",
+                backgroundColor: company.logoColor + "10",
+                borderColor: company.logoColor + "25",
               }}
             >
               <Building2 className="h-8 w-8" style={{ color: company.logoColor }} />
@@ -86,10 +86,10 @@ export default function CompanyPage({ params }: PageProps) {
               <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-ink-muted">
                 <span className="flex items-center gap-1">
                   <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
-                  {company.rating} rating
+                  {company.rating} reyting
                 </span>
-                <span>Est. {company.foundedYear}</span>
-                <span>{company.completedProjectsCount} completed projects</span>
+                <span>Tashkil etilgan: {company.foundedYear}</span>
+                <span>{company.completedProjectsCount} ta tugallangan loyiha</span>
               </div>
               <p className="text-ink-muted mt-4 max-w-2xl leading-relaxed">{company.description}</p>
             </div>
@@ -99,10 +99,9 @@ export default function CompanyPage({ params }: PageProps) {
 
       <div className="max-w-5xl mx-auto px-5 md:px-8 py-10">
         <div className="grid md:grid-cols-3 gap-8">
-          {/* Projects List */}
           <div className="md:col-span-2">
             <h2 className="font-display text-xl font-semibold text-ink mb-6">
-              Projects ({companyProjects.length})
+              Loyihalar ({companyProjects.length})
             </h2>
 
             <div className="grid sm:grid-cols-2 gap-6">
@@ -110,16 +109,16 @@ export default function CompanyPage({ params }: PageProps) {
                 <Link
                   key={project.id}
                   href={`/project/${project.id}`}
-                  className="group rounded-2xl border border-white/5 bg-canvas-card overflow-hidden hover:border-accent-light/30 transition-all shadow-soft hover:shadow-card"
+                  className="group rounded-2xl border border-gray-100 bg-white overflow-hidden hover:border-accent/30 transition-all shadow-soft hover:shadow-card"
                 >
-                  <div className="h-40 relative overflow-hidden bg-canvas-muted">
+                  <div className="h-40 relative overflow-hidden bg-gray-100">
                     <img
                       src={getProjectImage(project.id)}
                       alt={project.name}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                     <Badge
                       variant={project.status === "ready" ? "success" : "accent"}
                       className="absolute top-3 left-3 z-10"
@@ -135,8 +134,8 @@ export default function CompanyPage({ params }: PageProps) {
                       <MapPin className="h-3 w-3" />
                       {project.district}
                     </p>
-                    <p className="text-sm font-semibold text-accent mt-3">
-                      From {formatPrice(project.priceFrom)}
+                    <p className="text-sm font-bold text-accent mt-3">
+                      {formatPrice(project.priceFrom)} dan
                     </p>
                   </div>
                 </Link>
@@ -144,10 +143,9 @@ export default function CompanyPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Contact Details Card */}
           <div className="space-y-6">
-            <div className="rounded-2xl border border-white/5 bg-canvas-card p-6 shadow-soft space-y-6">
-              <h3 className="font-display font-semibold text-ink text-lg">Contact Information</h3>
+            <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-soft space-y-6">
+              <h3 className="font-display font-semibold text-ink text-lg">Aloqa ma&apos;lumotlari</h3>
               
               <div className="space-y-4">
                 {company.phone && (
@@ -198,10 +196,9 @@ export default function CompanyPage({ params }: PageProps) {
                 )}
               </div>
 
-              {/* Social Channels */}
-              <div className="pt-4 border-t border-white/5">
+              <div className="pt-4 border-t border-gray-100">
                 <p className="text-xs uppercase tracking-widest text-ink-faint mb-3 font-semibold">
-                  Follow Developer
+                  Ijtimoiy tarmoqlar
                 </p>
                 <div className="flex gap-2">
                   {company.telegram && (
@@ -209,7 +206,7 @@ export default function CompanyPage({ params }: PageProps) {
                       href={`https://t.me/${company.telegram}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-9 w-9 rounded-lg bg-canvas-muted flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted"
+                      className="h-9 w-9 rounded-lg bg-gray-50 flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted border border-gray-100"
                       title="Telegram"
                     >
                       <Send className="h-4 w-4" />
@@ -221,7 +218,7 @@ export default function CompanyPage({ params }: PageProps) {
                       href={`https://instagram.com/${company.instagram}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-9 w-9 rounded-lg bg-canvas-muted flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted"
+                      className="h-9 w-9 rounded-lg bg-gray-50 flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted border border-gray-100"
                       title="Instagram"
                     >
                       <Instagram className="h-4 w-4" />
@@ -233,7 +230,7 @@ export default function CompanyPage({ params }: PageProps) {
                       href={`https://facebook.com/${company.facebook}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="h-9 w-9 rounded-lg bg-canvas-muted flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted"
+                      className="h-9 w-9 rounded-lg bg-gray-50 flex items-center justify-center hover:bg-accent/10 hover:text-accent transition-all text-ink-muted border border-gray-100"
                       title="Facebook"
                     >
                       <Facebook className="h-4 w-4" />
@@ -250,4 +247,3 @@ export default function CompanyPage({ params }: PageProps) {
     </div>
   );
 }
-

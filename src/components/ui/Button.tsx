@@ -9,12 +9,12 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants = {
   primary:
-    "bg-accent text-white font-semibold hover:bg-accent-muted shadow-lg shadow-accent/20",
+    "bg-accent text-white font-semibold hover:bg-accent-muted shadow-sm",
   secondary:
-    "bg-canvas-card text-ink border border-white/5 hover:bg-white/10",
-  ghost: "text-ink-muted hover:text-ink hover:bg-white/5",
+    "bg-gray-100 text-ink border border-gray-200 hover:bg-gray-200",
+  ghost: "text-ink-muted hover:text-ink hover:bg-gray-100",
   outline:
-    "border border-white/10 text-ink hover:border-accent-light/40 hover:text-accent-light",
+    "border border-gray-200 text-ink hover:border-accent hover:text-accent",
   map: "bg-map-raised/90 text-white border border-map-border hover:border-accent-light/50 backdrop-blur-md",
 };
 

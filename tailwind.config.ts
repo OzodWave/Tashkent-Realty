@@ -9,37 +9,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        /* ── Light theme (landing, detail pages) ────────────── */
         canvas: {
-          DEFAULT: "#0d0e12",
-          muted: "#16171e",
-          card: "#1c1e27",
-          warm: "#121319",
+          DEFAULT: "#fafafa",
+          muted: "#f3f4f6",
+          card: "#ffffff",
+          warm: "#f9fafb",
         },
         ink: {
-          DEFAULT: "#f3f4f6",
-          muted: "#9ca3af",
-          faint: "#4b5563",
+          DEFAULT: "#111827",
+          muted: "#6b7280",
+          faint: "#9ca3af",
         },
         accent: {
-          DEFAULT: "#3b82f6",
-          light: "#60a5fa",
-          muted: "#2563eb",
-          glow: "rgba(59, 130, 246, 0.15)",
+          DEFAULT: "#16a34a",
+          light: "#22c55e",
+          muted: "#15803d",
+          glow: "rgba(22, 163, 74, 0.12)",
         },
-        gold: {
-          DEFAULT: "#eab308",
-          light: "#fde047",
-          muted: "#ca8a04",
-          glow: "rgba(234, 179, 8, 0.15)",
+        brand: {
+          DEFAULT: "#16a34a",
+          light: "#22c55e",
+          muted: "#15803d",
         },
+
+        /* ── Map page (dark) ────────────────────────────────── */
         map: {
           surface: "#090a0f",
           raised: "#13141b",
           overlay: "#1a1b24",
           border: "#2e313e",
         },
+
+        /* ── Unit status colors ─────────────────────────────── */
         unit: {
-          available: "#10b981",
+          available: "#16a34a",
           sold: "#ef4444",
           reserved: "#f59e0b",
         },
@@ -49,15 +53,14 @@ const config: Config = {
         body: ["Inter", "var(--font-body)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 2px 16px rgba(27, 36, 50, 0.05)",
-        card: "0 4px 24px rgba(27, 36, 50, 0.07)",
-        elevated: "0 12px 40px rgba(27, 36, 50, 0.10)",
-        glow: "0 0 24px rgba(12, 110, 95, 0.15)",
-        "gold-glow": "0 0 24px rgba(201, 169, 110, 0.18)",
+        soft: "0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)",
+        card: "0 4px 16px rgba(0, 0, 0, 0.06)",
+        elevated: "0 12px 40px rgba(0, 0, 0, 0.08)",
+        glow: "0 0 24px rgba(22, 163, 74, 0.12)",
         panel: "0 8px 32px rgba(0, 0, 0, 0.40)",
         pin: "0 4px 12px rgba(0, 0, 0, 0.30)",
-        unit: "0 2px 8px rgba(0, 0, 0, 0.20)",
-        modal: "0 24px 64px rgba(27, 36, 50, 0.18)",
+        unit: "0 2px 8px rgba(0, 0, 0, 0.10)",
+        modal: "0 24px 64px rgba(0, 0, 0, 0.15)",
       },
       animation: {
         "fade-in": "fadeIn 0.4s ease-out",
