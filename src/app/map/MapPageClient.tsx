@@ -12,6 +12,14 @@ import { ProjectPreviewPanel } from "@/components/project/ProjectPreviewPanel";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import type { CategoryFilter, ProjectStatus } from "@/types";
 
+const VALID_CATEGORIES: ReadonlySet<string> = new Set<CategoryFilter>([
+  "new_construction", "ready", "comfort", "business", "premium", "budget",
+]);
+
+const VALID_STATUSES: ReadonlySet<string> = new Set<ProjectStatus>([
+  "under_construction", "ready",
+]);
+
 export default function MapPageClient() {
   useBodyScrollLock(true);
 
@@ -27,9 +35,16 @@ export default function MapPageClient() {
 
   useEffect(() => {
     const district = searchParams.get("district");
-    const category = searchParams.get("category") as CategoryFilter | null;
-    const status = searchParams.get("status") as ProjectStatus | null;
+    const rawCategory = searchParams.get("category");
+    const rawStatus = searchParams.get("status");
     const company = searchParams.get("company");
+
+    const category = rawCategory && VALID_CATEGORIES.has(rawCategory)
+      ? (rawCategory as CategoryFilter)
+      : null;
+    const status = rawStatus && VALID_STATUSES.has(rawStatus)
+      ? (rawStatus as ProjectStatus)
+      : null;
 
     const partial: Partial<typeof filters> = {};
     if (district) partial.districts = [district];
