@@ -107,6 +107,7 @@ export function MapboxProjectMap({
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<mapboxgl.Marker[]>([]);
   const [mapReady, setMapReady] = useState(false);
+  const [mapError, setMapError] = useState<string | null>(null);
 
   const { map3DEnabled, setMap3DEnabled, setMapViewFocused, selectedProject, mapViewFocused } =
     useAppStore();
@@ -163,6 +164,14 @@ export function MapboxProjectMap({
     });
 
     map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), "bottom-right");
+
+    map.on("error", (e) => {
+      const message = e.error?.message || "An unknown map error occurred";
+      console.error("[MapboxProjectMap] Map error:", message);
+      if (message.includes("access token") || message.includes("401") || message.includes("403")) {
+        setMapError("Invalid or expired Mapbox token. Please check your NEXT_PUBLIC_MAPBOX_TOKEN.");
+      }
+    });
 
     map.on("load", () => {
       // Generic 3D city buildings from Mapbox vector tiles
@@ -484,6 +493,27 @@ export function MapboxProjectMap({
         >
           Get a free token at mapbox.com →
         </a>
+      </div>
+    );
+  }
+
+  if (mapError) {
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center bg-map-surface p-8 text-center">
+        <AlertCircle className="h-12 w-12 text-red-400 mb-4" />
+        <h2 className="font-display text-xl font-bold text-white mb-2">Map Error</h2>
+        <p className="text-sm text-white/50 max-w-md mb-4">{mapError}</p>
+        <button
+          onClick={() => {
+            setMapError(null);
+            mapRef.current?.remove();
+            mapRef.current = null;
+            setMapReady(false);
+          }}
+          className="text-sm text-accent-light hover:underline"
+        >
+          Retry loading map
+        </button>
       </div>
     );
   }

@@ -12,6 +12,19 @@ import { ProjectPreviewPanel } from "@/components/project/ProjectPreviewPanel";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import type { CategoryFilter, ProjectStatus } from "@/types";
 
+const VALID_CATEGORIES: CategoryFilter[] = [
+  "new_construction", "ready", "comfort", "business", "premium", "budget",
+];
+const VALID_STATUSES: ProjectStatus[] = ["under_construction", "ready"];
+
+function isValidCategory(value: string | null): value is CategoryFilter {
+  return value !== null && VALID_CATEGORIES.includes(value as CategoryFilter);
+}
+
+function isValidStatus(value: string | null): value is ProjectStatus {
+  return value !== null && VALID_STATUSES.includes(value as ProjectStatus);
+}
+
 export default function MapPageClient() {
   useBodyScrollLock(true);
 
@@ -27,14 +40,14 @@ export default function MapPageClient() {
 
   useEffect(() => {
     const district = searchParams.get("district");
-    const category = searchParams.get("category") as CategoryFilter | null;
-    const status = searchParams.get("status") as ProjectStatus | null;
+    const categoryParam = searchParams.get("category");
+    const statusParam = searchParams.get("status");
     const company = searchParams.get("company");
 
     const partial: Partial<typeof filters> = {};
     if (district) partial.districts = [district];
-    if (category) partial.category = category;
-    if (status) partial.status = status;
+    if (isValidCategory(categoryParam)) partial.category = categoryParam;
+    if (isValidStatus(statusParam)) partial.status = statusParam;
     if (company) partial.companyIds = [company];
     if (Object.keys(partial).length > 0) setFilters(partial);
   }, [searchParams, setFilters]);
